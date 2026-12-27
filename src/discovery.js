@@ -182,6 +182,23 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
             protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
             price: { mode: "fixed", amount: "0.002", currency: "USD" },
           },
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    sql: { type: "string", description: "SQL statement(s) to audit" },
+                    dialect: { type: "string", default: "postgres" },
+                    agent: { type: "string", default: "claude-code" },
+                    sample: { type: "boolean" },
+                  },
+                },
+                example: { sql: "DELETE FROM users;", dialect: "postgres", agent: "claude-code" },
+              },
+            },
+          },
           responses: {
             "200": { description: "SQL query audit JSON", content: { "application/json": { example: sampleQuery } } },
             "402": { description: "Payment Required (x402 Base USDC)" },
@@ -195,6 +212,23 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
           "x-payment-info": {
             protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
             price: { mode: "fixed", amount: "0.003", currency: "USD" },
+          },
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    content: { type: "string", description: "SQL DDL migration content" },
+                    filename: { type: "string" },
+                    dialect: { type: "string", default: "postgres" },
+                    sample: { type: "boolean" },
+                  },
+                },
+                example: { content: "CREATE INDEX idx_orders_user ON orders(user_id);", dialect: "postgres" },
+              },
+            },
           },
           responses: {
             "200": { description: "Migration audit JSON", content: { "application/json": { example: sampleMigration } } },
@@ -210,6 +244,9 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
             protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
             price: { mode: "fixed", amount: "0.002", currency: "USD" },
           },
+          parameters: [
+            { name: "scenario", in: "query", required: false, schema: { type: "string", default: "all" } },
+          ],
           responses: {
             "200": { description: "SQL fixtures JSON", content: { "application/json": { example: sampleFixtures } } },
             "402": { description: "Payment Required (x402 Base USDC)" },
