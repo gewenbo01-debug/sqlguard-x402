@@ -1,0 +1,29 @@
+{
+  "name": "sqlguard-x402",
+  "version": "1.0.0",
+  "description": "Deterministic sub-5ms coding-agent SQL & migration firewall, Postgres/Supabase RLS auditor, lock-hazard detector & Claude Code PreToolUse hook via x402 ($0.002 Base USDC), MCP & zero-network CLI.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "sqlguard-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "sql-firewall",
+    "postgres-migration-lint",
+    "supabase-rls-audit",
+    "coding-agent-security",
+    "claude-code-hook",
+    "mcp",
+    "x402",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
