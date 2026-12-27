@@ -1,5 +1,7 @@
 # SQLGuard x402 · Deterministic SQL, Migration & Supabase RLS Firewall
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-sqlguard-x402-1ce643ae/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-sqlguard-x402-1ce643ae)
+
 Sub-5ms deterministic SQL query firewall, Postgres zero-downtime migration lock detector, Supabase RLS policy auditor, and Claude Code `PreToolUse` gate over x402 (`$0.002` Base USDC), Streamable HTTP MCP, and zero-network CLI.
 
 ## Links
