@@ -26,7 +26,7 @@ const TOOL_LIST = [
       type: "object",
       additionalProperties: false,
       properties: {
-        sql: { type: "string", description: "Raw SQL query string to audit before database execution" },
+        sql: { type: "string", maxLength: 32768, description: "Raw SQL query string to audit before database execution" },
         dialect: { type: "string", description: "SQL dialect label (postgres, mysql, sqlite)" },
         agent: { type: "string", description: "Optional agent name (claude-code, codex-cli, cursor)" },
         sample: { type: "boolean", description: "Return calibrated DROP + unbounded DELETE sample audit" },
@@ -48,7 +48,7 @@ const TOOL_LIST = [
       type: "object",
       additionalProperties: false,
       properties: {
-        content: { type: "string", description: "Multi-statement SQL migration script" },
+        content: { type: "string", maxLength: 65536, description: "Multi-statement SQL migration script" },
         filename: { type: "string", description: "Optional migration filename label" },
         dialect: { type: "string", description: "SQL dialect label (default postgres)" },
         sample: { type: "boolean", description: "Return calibrated Postgres table-lock migration audit sample" },

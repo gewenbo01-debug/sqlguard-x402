@@ -178,6 +178,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         post: {
           operationId: "auditSqlQuery",
           summary: "Paid x402 endpoint ($0.002 Base USDC) to audit a coding-agent SQL query",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
+          },
           responses: {
             "200": { description: "SQL query audit JSON", content: { "application/json": { example: sampleQuery } } },
             "402": { description: "Payment Required (x402 Base USDC)" },
@@ -188,6 +192,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         post: {
           operationId: "auditSqlMigration",
           summary: "Paid x402 endpoint ($0.003 Base USDC) to audit a Postgres/Supabase DDL & RLS migration",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.003", currency: "USD" },
+          },
           responses: {
             "200": { description: "Migration audit JSON", content: { "application/json": { example: sampleMigration } } },
             "402": { description: "Payment Required (x402 Base USDC)" },
@@ -198,6 +206,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           operationId: "getSqlFixtures",
           summary: "Paid x402 endpoint ($0.002 Base USDC) returning 5 coding-agent SQL chaos fixtures",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
+          },
           responses: {
             "200": { description: "SQL fixtures JSON", content: { "application/json": { example: sampleFixtures } } },
             "402": { description: "Payment Required (x402 Base USDC)" },
